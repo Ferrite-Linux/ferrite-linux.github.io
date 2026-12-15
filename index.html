@@ -7,7 +7,7 @@
 <meta name="description" content="Ferrite is Fedora underneath and Rust on top: its own compositor, toolkit, installer, settings and everyday apps. No GTK, no Qt.">
 <meta property="og:title" content="Ferrite: a Linux desktop written in Rust">
 <meta property="og:description" content="Fedora underneath. Its own compositor, toolkit, installer, Settings and apps on top, all in Rust.">
-<meta property="og:image" content="https://ferrite-linux.github.io/assets/shell/desktop-dark.png">
+<meta property="og:image" content="https://ferrite-linux.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#161312">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -17,6 +17,23 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <svg class="boot-hex" viewBox="0 0 64 64"><use href="#fe-mark"/></svg>
+  <div class="boot-bar"><i></i></div>
+</div>
+<script>
+  // The boot-up intro: once per visit, and never with reduced motion.
+  (function () {
+    var d = document.documentElement;
+    try {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("ferrite-booted")) {
+        d.classList.add("booting");
+        sessionStorage.setItem("ferrite-booted", "1");
+      }
+    } catch (e) {}
+  })();
+</script>
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -57,8 +74,13 @@
 
   <figure class="stage" id="look">
     <div class="screen">
-      <img id="shot" src="assets/shell/desktop-dark.png" width="1280" height="800"
+      <img id="shot" src="assets/shots/dark-rust/ember/desktop.webp" width="1280" height="800"
            alt="The Ferrite desktop: two terminal windows, an update notification, and the panel along the bottom.">
+      <img id="paint" class="paint" src="assets/shots/dark-rust/ember/desktop.webp" width="1280" height="800" alt="" aria-hidden="true">
+      <span class="brush" aria-hidden="true"></span>
+    </div>
+    <div class="wall" aria-label="Wallpapers">
+      <div class="wall-track" id="wall"></div>
     </div>
     <figcaption class="controls">
       <div class="scenes" role="tablist" aria-label="What to show">
@@ -74,16 +96,16 @@
           <button role="radio" aria-checked="false" data-style="light">Light</button>
         </div>
         <div class="swatches" role="radiogroup" aria-label="Accent colour">
-          <button role="radio" aria-checked="true"  aria-label="Rust"      data-accent="#d9631e" style="--c:#d9631e"></button>
-          <button role="radio" aria-checked="false" aria-label="Ochre"     data-accent="#c9962a" style="--c:#c9962a"></button>
-          <button role="radio" aria-checked="false" aria-label="Malachite" data-accent="#5f9b4f" style="--c:#5f9b4f"></button>
-          <button role="radio" aria-checked="false" aria-label="Patina"    data-accent="#2f9a8f" style="--c:#2f9a8f"></button>
-          <button role="radio" aria-checked="false" aria-label="Cobalt"    data-accent="#3d7fc9" style="--c:#3d7fc9"></button>
-          <button role="radio" aria-checked="false" aria-label="Amethyst"  data-accent="#8c63cf" style="--c:#8c63cf"></button>
-          <button role="radio" aria-checked="false" aria-label="Rhodonite" data-accent="#c9507a" style="--c:#c9507a"></button>
+          <button role="radio" aria-checked="true" aria-label="Rust" data-accent="rust" style="--c:#df6a2b"></button>
+          <button role="radio" aria-checked="false" aria-label="Amber" data-accent="amber" style="--c:#c9962a"></button>
+          <button role="radio" aria-checked="false" aria-label="Moss" data-accent="moss" style="--c:#5f9a4e"></button>
+          <button role="radio" aria-checked="false" aria-label="Teal" data-accent="teal" style="--c:#2f9c94"></button>
+          <button role="radio" aria-checked="false" aria-label="Ocean" data-accent="ocean" style="--c:#3d7fc4"></button>
+          <button role="radio" aria-checked="false" aria-label="Violet" data-accent="violet" style="--c:#8a63c9"></button>
+          <button role="radio" aria-checked="false" aria-label="Rose" data-accent="rose" style="--c:#c4507a"></button>
         </div>
       </div>
-      <p class="hint">The same choices as Settings › Appearance. This page follows along: <span id="accent-name">Rust</span>.</p>
+      <p class="hint">The same choices as Settings › Appearance, and the wallpapers above. This page follows along: <span id="accent-name">Rust</span>.</p>
     </figcaption>
   </figure>
 </section>
@@ -96,28 +118,28 @@
 
   <div class="app-browser">
     <div class="app-list" role="tablist" aria-label="Apps" aria-orientation="vertical">
-      <button role="tab" aria-selected="true"  data-title="Files"        data-src="assets/apps/files.png" data-w="1100" data-h="700" data-alt="Files showing a Documents folder with folders, a PDF, a zip and a music file."><b>Files</b><span>Trash, USB drives, thumbnails, Open with</span></button>
-      <button role="tab" aria-selected="false" data-title="Osmium"       data-src="assets/apps/osmium.png" data-w="1200" data-h="760" data-alt="Osmium, the software centre, with featured apps and an install in progress."><b>Osmium</b><span>Software from Fedora and Flathub, with real progress</span></button>
-      <button role="tab" aria-selected="false" data-title="Settings"     data-src="assets/apps/settings.png" data-w="1040" data-h="720" data-alt="Settings open at Appearance: dark and light style, accent colours and wallpapers."><b>Settings</b><span>Fourteen pages, from Displays to parental controls</span></button>
-      <button role="tab" aria-selected="false" data-title="Text Editor"  data-src="assets/apps/text-editor.png" data-w="1000" data-h="680" data-alt="Text Editor with a Rust file open and the find bar showing two matches."><b>Text Editor</b><span>Tabs, find and replace, syntax colours</span></button>
-      <button role="tab" aria-selected="false" data-title="Images"       data-src="assets/apps/images.png" data-w="1100" data-h="700" data-alt="Images showing a sunset picture with its details beside it."><b>Images</b><span>Zoom, rotate, flip through a folder, print</span></button>
-      <button role="tab" aria-selected="false" data-title="Documents"    data-src="assets/apps/documents.png" data-w="1000" data-h="760" data-alt="Documents showing a PDF page."><b>Documents</b><span>A PDF reader that scrolls like paper</span></button>
-      <button role="tab" aria-selected="false" data-title="Media"        data-src="assets/apps/media.png" data-w="720" data-h="520" data-alt="Media playing an album track, with the seek bar and volume along the bottom."><b>Media</b><span>Video and music, powered by mpv</span></button>
-      <button role="tab" aria-selected="false" data-title="Archives"     data-src="assets/apps/archives.png" data-w="760" data-h="520" data-alt="Archives showing the inside of a zip file."><b>Archives</b><span>Look inside zip, tar and 7z, or make one</span></button>
-      <button role="tab" aria-selected="false" data-title="Task Manager" data-src="assets/apps/tasks-resources.png" data-w="1000" data-h="680" data-alt="Task Manager graphs of processor, memory and network use."><b>Task Manager</b><span>What's running, and how busy the machine is</span></button>
-      <button role="tab" aria-selected="false" data-title="Disks"        data-src="assets/apps/disks.png" data-w="1000" data-h="680" data-alt="Disks showing a drive's partitions and its health."><b>Disks</b><span>Partitions, formatting and drive health</span></button>
-      <button role="tab" aria-selected="false" data-title="Calculator"   data-src="assets/apps/calculator-scientific.png" data-w="680" data-h="600" data-alt="The scientific calculator with its history."><b>Calculator</b><span>Knows that 50 + 10% is 55</span></button>
-      <button role="tab" aria-selected="false" data-title="Installer"    data-src="assets/apps/installer.png" data-w="1280" data-h="800" data-alt="The installer's disk page."><b>Installer</b><span>Five pages and about two minutes</span></button>
+      <button role="tab" aria-selected="true"  data-title="Files" data-shot="files" data-icon="ferrite-files" data-w="1100" data-h="700" data-alt="Files showing a Documents folder with folders, a PDF, a zip and a music file."><img src="assets/icons/ferrite-files.svg" width="36" height="36" alt=""><b>Files</b><span>Trash, USB drives, thumbnails, Open with</span></button>
+      <button role="tab" aria-selected="false" data-title="Osmium" data-shot="osmium" data-icon="osmium" data-w="1200" data-h="760" data-alt="Osmium, the software centre, with featured apps and an install in progress."><img src="assets/icons/osmium.svg" width="36" height="36" alt=""><b>Osmium</b><span>Software from Fedora and Flathub, with real progress</span></button>
+      <button role="tab" aria-selected="false" data-title="Settings" data-shot="settings" data-icon="ferrite-settings" data-w="1040" data-h="720" data-alt="Settings open at Appearance: dark and light style, accent colours and wallpapers."><img src="assets/icons/ferrite-settings.svg" width="36" height="36" alt=""><b>Settings</b><span>Fourteen pages, from Displays to parental controls</span></button>
+      <button role="tab" aria-selected="false" data-title="Text Editor" data-shot="text-editor" data-icon="ferrite-text" data-w="1000" data-h="680" data-alt="Text Editor with a Rust file open and the find bar showing two matches."><img src="assets/icons/ferrite-text.svg" width="36" height="36" alt=""><b>Text Editor</b><span>Tabs, find and replace, syntax colours</span></button>
+      <button role="tab" aria-selected="false" data-title="Images" data-shot="images" data-icon="ferrite-images" data-w="1100" data-h="700" data-alt="Images showing a sunset picture with its details beside it."><img src="assets/icons/ferrite-images.svg" width="36" height="36" alt=""><b>Images</b><span>Zoom, rotate, flip through a folder, print</span></button>
+      <button role="tab" aria-selected="false" data-title="Documents" data-shot="documents" data-icon="ferrite-docs" data-w="1000" data-h="760" data-alt="Documents showing a PDF page."><img src="assets/icons/ferrite-docs.svg" width="36" height="36" alt=""><b>Documents</b><span>A PDF reader that scrolls like paper</span></button>
+      <button role="tab" aria-selected="false" data-title="Media" data-shot="media" data-icon="ferrite-media" data-w="720" data-h="520" data-alt="Media playing an album track, with the seek bar and volume along the bottom."><img src="assets/icons/ferrite-media.svg" width="36" height="36" alt=""><b>Media</b><span>Video and music, powered by mpv</span></button>
+      <button role="tab" aria-selected="false" data-title="Archives" data-shot="archives" data-icon="ferrite-archives" data-w="760" data-h="520" data-alt="Archives showing the inside of a zip file."><img src="assets/icons/ferrite-archives.svg" width="36" height="36" alt=""><b>Archives</b><span>Look inside zip, tar and 7z, or make one</span></button>
+      <button role="tab" aria-selected="false" data-title="Task Manager" data-shot="tasks-resources" data-icon="ferrite-tasks" data-w="1000" data-h="680" data-alt="Task Manager graphs of processor, memory and network use."><img src="assets/icons/ferrite-tasks.svg" width="36" height="36" alt=""><b>Task Manager</b><span>What's running, and how busy the machine is</span></button>
+      <button role="tab" aria-selected="false" data-title="Disks" data-shot="disks" data-icon="ferrite-disks" data-w="1000" data-h="680" data-alt="Disks showing a drive's partitions and its health."><img src="assets/icons/ferrite-disks.svg" width="36" height="36" alt=""><b>Disks</b><span>Partitions, formatting and drive health</span></button>
+      <button role="tab" aria-selected="false" data-title="Calculator" data-shot="calculator-scientific" data-icon="ferrite-calc" data-w="680" data-h="600" data-alt="The scientific calculator with its history."><img src="assets/icons/ferrite-calc.svg" width="36" height="36" alt=""><b>Calculator</b><span>Knows that 50 + 10% is 55</span></button>
+      <button role="tab" aria-selected="false" data-title="Installer" data-shot="installer" data-icon="ferrite-logo" data-w="1280" data-h="800" data-alt="The installer's disk page."><img src="assets/icons/ferrite-logo.svg" width="36" height="36" alt=""><b>Installer</b><span>Five pages and about two minutes</span></button>
     </div>
 
     <div class="window" role="tabpanel" aria-labelledby="app-title">
       <div class="titlebar">
-        <span class="tile" id="app-tile" aria-hidden="true">F</span>
+        <img class="wicon" id="app-icon" src="assets/icons/ferrite-files.svg" width="18" height="18" alt="">
         <span class="wtitle" id="app-title">Files</span>
         <span class="wbtns" aria-hidden="true"><i></i><i></i><i class="x"></i></span>
       </div>
       <div class="wbody">
-        <img id="app-shot" src="assets/apps/files.png" width="1100" height="700" alt="Files showing a Documents folder with folders, a PDF, a zip and a music file." loading="lazy">
+        <img id="app-shot" src="assets/shots/dark-rust/files.webp" width="1100" height="700" alt="Files showing a Documents folder with folders, a PDF, a zip and a music file." loading="lazy">
       </div>
     </div>
   </div>
@@ -213,25 +235,39 @@ Going back to the previous system at the next restart.</code></pre>
     <button role="radio" aria-checked="false" data-arch="aarch64"><b>ARM</b><span>ARM laptops and boards, and VMs on Apple Silicon (aarch64)</span></button>
   </div>
 
-  <div class="dl-body">
-    <div class="parts">
-      <p>The installer comes in two parts, because GitHub limits files to 2&nbsp;GB. Download both.</p>
-      <div class="part-btns">
-        <a class="btn" id="part0" href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.3.1/ferrite-x86_64.iso.part0">Download part 1 <span class="sz" id="sz0">2.0 GB</span></a>
-        <a class="btn" id="part1" href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.3.1/ferrite-x86_64.iso.part1">Download part 2 <span class="sz" id="sz1">1.7 GB</span></a>
-      </div>
-      <a class="sums" id="sums" href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.3.1/SHA256SUMS">Checksums (SHA256SUMS)</a>
-    </div>
-    <div class="join">
-      <p>Then join them and check the result:</p>
-      <div class="code">
-        <pre><code id="join-cmd">cat ferrite-x86_64.iso.part* &gt; ferrite-x86_64.iso
+  <ol class="dl-body">
+    <li class="parts">
+      <h3>Download</h3>
+      <p>The installer comes in two parts, because GitHub limits files to 2&nbsp;GB.</p>
+      <button class="btn" id="both" type="button">Download both parts <span class="sz" id="sz-all">3.7 GB</span></button>
+      <p class="small">Your browser may ask to allow two downloads. You can also get them one at a time:
+        <a id="part0" href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.3.1/ferrite-x86_64.iso.part0">part 1</a> (<span id="sz0">2.0 GB</span>) and
+        <a id="part1" href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.3.1/ferrite-x86_64.iso.part1">part 2</a> (<span id="sz1">1.7 GB</span>).</p>
+    </li>
+    <li class="join">
+      <h3>Join</h3>
+      <p>When both have finished, drop them here. Your browser checks them and makes one&nbsp;ISO. Nothing is uploaded.</p>
+      <label class="drop" id="drop">
+        <input type="file" id="files" multiple>
+        <span class="halves" aria-hidden="true">
+          <span class="half" data-half="0"><i></i><b>Part 1</b></span>
+          <span class="half" data-half="1"><i></i><b>Part 2</b></span>
+        </span>
+        <span class="drop-msg" id="drop-msg" role="status">Drop both parts here, or click to choose them</span>
+      </label>
+      <a class="btn save" id="save" hidden>Save <span id="iso-name">ferrite-x86_64.iso</span></a>
+      <details class="manual">
+        <summary>Join them in a terminal instead</summary>
+        <div class="code">
+          <pre><code id="join-cmd">cat ferrite-x86_64.iso.part* &gt; ferrite-x86_64.iso
 sha256sum -c SHA256SUMS --ignore-missing</code></pre>
-        <button class="copy" type="button" data-copy="join-cmd">Copy</button>
-      </div>
-      <p class="small">Needs a computer that boots with UEFI. The system image is also at <code>ghcr.io/ferrite-linux/ferrite:latest</code>. Older versions are on the <a id="rel-link" href="https://github.com/Ferrite-Linux/ferrite/releases">releases page</a>.</p>
-    </div>
-  </div>
+          <button class="copy" type="button" data-copy="join-cmd">Copy</button>
+        </div>
+        <p class="small">The second line needs <a id="sums" href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.3.1/SHA256SUMS">SHA256SUMS</a> in the same folder.</p>
+      </details>
+    </li>
+  </ol>
+  <p class="small dl-foot">Needs a computer that boots with UEFI. The system image is also at <code>ghcr.io/ferrite-linux/ferrite:latest</code>. Older versions are on the <a id="rel-link" href="https://github.com/Ferrite-Linux/ferrite/releases">releases page</a>.</p>
 </section>
 
 </main>
