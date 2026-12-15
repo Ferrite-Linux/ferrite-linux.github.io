@@ -1,1 +1,269 @@
-hello
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrite: a Linux desktop written in Rust</title>
+<meta name="description" content="Ferrite is Fedora underneath and Rust on top: its own compositor, toolkit, installer, settings and everyday apps. No GTK, no Qt.">
+<meta property="og:title" content="Ferrite: a Linux desktop written in Rust">
+<meta property="og:description" content="Fedora underneath. Its own compositor, toolkit, installer, Settings and apps on top, all in Rust.">
+<meta property="og:image" content="https://ferrite-linux.github.io/assets/shell/desktop-dark.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161312">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Ferrite home">
+    <svg class="hex" viewBox="0 0 64 64" aria-hidden="true"><use href="#fe-mark"/></svg>
+    <span>Ferrite</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#look">The desktop</a>
+    <a href="#apps">Apps</a>
+    <a href="#inside">Inside</a>
+    <a href="#updates">Updates</a>
+  </nav>
+  <a class="btn btn-small" href="#download">Download</a>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-text">
+    <div class="element" aria-label="Iron: element 26, atomic mass 55.845">
+      <span class="z">26</span>
+      <span class="sym">Fe</span>
+      <span class="ename">Ferrite</span>
+      <span class="mass">55.845</span>
+    </div>
+    <div>
+      <h1>A whole desktop, written in&nbsp;Rust.</h1>
+      <p class="lede">Ferrite is Fedora underneath. On top sits its own compositor, toolkit, installer, Settings and every everyday app, made from scratch in Rust. No GTK, no Qt. It looks calm, updates itself without fuss, and still runs <code>dnf install</code>.</p>
+      <div class="cta">
+        <a class="btn" href="#download">Download Ferrite <span class="ver" data-version>0.3.1</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Ferrite-Linux/ferrite">Read the source</a>
+      </div>
+      <p class="fine">Free and open source. For Intel, AMD and ARM computers that boot with UEFI.</p>
+    </div>
+  </div>
+
+  <figure class="stage" id="look">
+    <div class="screen">
+      <img id="shot" src="assets/shell/desktop-dark.png" width="1280" height="800"
+           alt="The Ferrite desktop: two terminal windows, an update notification, and the panel along the bottom.">
+    </div>
+    <figcaption class="controls">
+      <div class="scenes" role="tablist" aria-label="What to show">
+        <button role="tab" aria-selected="true" data-scene="desktop">Desktop</button>
+        <button role="tab" aria-selected="false" data-scene="launcher">Launcher</button>
+        <button role="tab" aria-selected="false" data-scene="quick">Quick settings</button>
+        <button role="tab" aria-selected="false" data-scene="calendar">Calendar</button>
+        <button role="tab" aria-selected="false" data-scene="power">Power menu</button>
+      </div>
+      <div class="look">
+        <div class="segmented" role="radiogroup" aria-label="Style">
+          <button role="radio" aria-checked="true" data-style="dark">Dark</button>
+          <button role="radio" aria-checked="false" data-style="light">Light</button>
+        </div>
+        <div class="swatches" role="radiogroup" aria-label="Accent colour">
+          <button role="radio" aria-checked="true"  aria-label="Rust"      data-accent="#d9631e" style="--c:#d9631e"></button>
+          <button role="radio" aria-checked="false" aria-label="Ochre"     data-accent="#c9962a" style="--c:#c9962a"></button>
+          <button role="radio" aria-checked="false" aria-label="Malachite" data-accent="#5f9b4f" style="--c:#5f9b4f"></button>
+          <button role="radio" aria-checked="false" aria-label="Patina"    data-accent="#2f9a8f" style="--c:#2f9a8f"></button>
+          <button role="radio" aria-checked="false" aria-label="Cobalt"    data-accent="#3d7fc9" style="--c:#3d7fc9"></button>
+          <button role="radio" aria-checked="false" aria-label="Amethyst"  data-accent="#8c63cf" style="--c:#8c63cf"></button>
+          <button role="radio" aria-checked="false" aria-label="Rhodonite" data-accent="#c9507a" style="--c:#c9507a"></button>
+        </div>
+      </div>
+      <p class="hint">The same choices as Settings › Appearance. This page follows along: <span id="accent-name">Rust</span>.</p>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="apps" id="apps">
+  <div class="section-head">
+    <h2>Everything you open on day one is already there.</h2>
+    <p>Twelve apps, one toolkit, one look. They share the same buttons, the same type and the same keyboard habits, because they're built from the same parts.</p>
+  </div>
+
+  <div class="app-browser">
+    <div class="app-list" role="tablist" aria-label="Apps" aria-orientation="vertical">
+      <button role="tab" aria-selected="true"  data-title="Files"        data-src="assets/apps/files.png" data-w="1100" data-h="700" data-alt="Files showing a Documents folder with folders, a PDF, a zip and a music file."><b>Files</b><span>Trash, USB drives, thumbnails, Open with</span></button>
+      <button role="tab" aria-selected="false" data-title="Osmium"       data-src="assets/apps/osmium.png" data-w="1200" data-h="760" data-alt="Osmium, the software centre, with featured apps and an install in progress."><b>Osmium</b><span>Software from Fedora and Flathub, with real progress</span></button>
+      <button role="tab" aria-selected="false" data-title="Settings"     data-src="assets/apps/settings.png" data-w="1040" data-h="720" data-alt="Settings open at Appearance: dark and light style, accent colours and wallpapers."><b>Settings</b><span>Fourteen pages, from Displays to parental controls</span></button>
+      <button role="tab" aria-selected="false" data-title="Text Editor"  data-src="assets/apps/text-editor.png" data-w="1000" data-h="680" data-alt="Text Editor with a Rust file open and the find bar showing two matches."><b>Text Editor</b><span>Tabs, find and replace, syntax colours</span></button>
+      <button role="tab" aria-selected="false" data-title="Images"       data-src="assets/apps/images.png" data-w="1100" data-h="700" data-alt="Images showing a sunset picture with its details beside it."><b>Images</b><span>Zoom, rotate, flip through a folder, print</span></button>
+      <button role="tab" aria-selected="false" data-title="Documents"    data-src="assets/apps/documents.png" data-w="1000" data-h="760" data-alt="Documents showing a PDF page."><b>Documents</b><span>A PDF reader that scrolls like paper</span></button>
+      <button role="tab" aria-selected="false" data-title="Media"        data-src="assets/apps/media.png" data-w="720" data-h="520" data-alt="Media playing an album track, with the seek bar and volume along the bottom."><b>Media</b><span>Video and music, powered by mpv</span></button>
+      <button role="tab" aria-selected="false" data-title="Archives"     data-src="assets/apps/archives.png" data-w="760" data-h="520" data-alt="Archives showing the inside of a zip file."><b>Archives</b><span>Look inside zip, tar and 7z, or make one</span></button>
+      <button role="tab" aria-selected="false" data-title="Task Manager" data-src="assets/apps/tasks-resources.png" data-w="1000" data-h="680" data-alt="Task Manager graphs of processor, memory and network use."><b>Task Manager</b><span>What's running, and how busy the machine is</span></button>
+      <button role="tab" aria-selected="false" data-title="Disks"        data-src="assets/apps/disks.png" data-w="1000" data-h="680" data-alt="Disks showing a drive's partitions and its health."><b>Disks</b><span>Partitions, formatting and drive health</span></button>
+      <button role="tab" aria-selected="false" data-title="Calculator"   data-src="assets/apps/calculator-scientific.png" data-w="680" data-h="600" data-alt="The scientific calculator with its history."><b>Calculator</b><span>Knows that 50 + 10% is 55</span></button>
+      <button role="tab" aria-selected="false" data-title="Installer"    data-src="assets/apps/installer.png" data-w="1280" data-h="800" data-alt="The installer's disk page."><b>Installer</b><span>Five pages and about two minutes</span></button>
+    </div>
+
+    <div class="window" role="tabpanel" aria-labelledby="app-title">
+      <div class="titlebar">
+        <span class="tile" id="app-tile" aria-hidden="true">F</span>
+        <span class="wtitle" id="app-title">Files</span>
+        <span class="wbtns" aria-hidden="true"><i></i><i></i><i class="x"></i></span>
+      </div>
+      <div class="wbody">
+        <img id="app-shot" src="assets/apps/files.png" width="1100" height="700" alt="Files showing a Documents folder with folders, a PDF, a zip and a music file." loading="lazy">
+      </div>
+    </div>
+  </div>
+  <p class="more">Plus Firefox, the Alacritty terminal, a scanner app, and anything from Fedora's repositories or Flathub.</p>
+</section>
+
+<section class="inside" id="inside">
+  <div class="section-head">
+    <h2>Fedora underneath. Rust everywhere you look.</h2>
+    <p>Ferrite doesn't patch Fedora; it builds on it. Fedora supplies the kernel, drivers and packages. Everything Ferrite adds is its own code, in one Cargo workspace of 22 crates.</p>
+  </div>
+
+  <ol class="strata" aria-label="Ferrite's layers, top to bottom">
+    <li class="layer l1">
+      <div class="lname"><b>Your apps</b><span>Ferrite, in Rust</span></div>
+      <div class="chips"><span>Files</span><span>Osmium</span><span>Settings</span><span>Text Editor</span><span>Images</span><span>Documents</span><span>Media</span><span>Archives</span><span>Task Manager</span><span>Disks</span><span>Calculator</span><span>Scanner</span></div>
+    </li>
+    <li class="layer l2">
+      <div class="lname"><b>The desktop</b><span>Ferrite, in Rust</span></div>
+      <div class="chips"><span>ferrite-comp, a Wayland compositor on Smithay</span><span>ferrite-ui, the toolkit</span><span>panel, launcher, quick settings</span><span>login and lock screens</span><span>polkit agent</span><span>desktop portal</span></div>
+    </li>
+    <li class="layer l3">
+      <div class="lname"><b>The system</b><span>Ferrite, in Rust</span></div>
+      <div class="chips"><span>graphical installer</span><span>the <code>ferrite</code> command</span><span>updates and rollback</span><span>sound, power, network, Bluetooth</span><span>printers and drives</span></div>
+    </li>
+    <li class="layer l4">
+      <div class="lname"><b>Fedora</b><span>as Fedora ships it</span></div>
+      <div class="chips"><span>Linux kernel</span><span>systemd</span><span>dnf and rpm-ostree</span><span>Mesa</span><span>PipeWire</span><span>NetworkManager</span><span>firmware and drivers</span></div>
+    </li>
+  </ol>
+
+  <dl class="facts">
+    <div><dt>No GTK, no Qt</dt><dd>Every window Ferrite draws comes from its own toolkit, with tiny-skia for pixels and cosmic-text for type.</dd></div>
+    <div><dt>Other apps still feel at home</dt><dd>GNOME and Flatpak apps follow Ferrite's light or dark style and your accent, and switch with it live. X11 apps run through Xwayland with the same titlebars.</dd></div>
+    <div><dt>One design system</dt><dd>One typeface, one icon set, one set of spacing and colour rules, from the boot splash to the lock screen.</dd></div>
+  </dl>
+</section>
+
+<section class="updates" id="updates">
+  <div class="split">
+    <div class="pitch">
+      <h2>An image you can't break, that still takes <code>dnf&nbsp;install</code>.</h2>
+      <p>Ferrite's system is one read-only image, built like a container. Updates replace it whole, so nothing half-installs, and a bad one is undone with one command.</p>
+      <p>It doesn't feel locked down. <code>dnf install</code> works the way you'd expect: the package goes on top of the image, works right away, and stays through restarts and updates. Prefer a store? Osmium does the same with a button, and installs Flatpaks from Flathub too.</p>
+    </div>
+    <div class="term" aria-label="A terminal session">
+      <div class="term-bar"><span>Alacritty</span></div>
+<pre><code><span class="p">~ $</span> sudo dnf install krita
+Installed: krita (ready to use now).
+<span class="p">~ $</span> ferrite packages
+krita
+<span class="p">~ $</span> ferrite update
+Downloaded. It installs when you restart.
+<span class="p">~ $</span> ferrite rollback
+Going back to the previous system at the next restart.</code></pre>
+    </div>
+  </div>
+
+  <ol class="cycle" aria-label="How updates work">
+    <li><b>Downloads quietly</b><span>Every few hours, in the background.</span></li>
+    <li><b>Waits for you</b><span>It never restarts on its own. Restart or shut down when it suits you.</span></li>
+    <li><b>Installs at restart</b><span>Your apps and added packages come along.</span></li>
+    <li><b>Rolls back</b><span>Don't like it? The previous system is still there.</span></li>
+  </ol>
+</section>
+
+<section class="rest">
+  <h2>And the parts you'd only notice if they were missing.</h2>
+  <ul class="features">
+    <li><b>Workspaces and tiling</b> Four workspaces, halves and quarters by dragging to an edge, and every window at a glance with Super+Tab.</li>
+    <li><b>Displays</b> Several monitors, plugged in and out while running, each with its own scale from 100 to 200 percent and rotation.</li>
+    <li><b>Hardware</b> Sound through PipeWire, Bluetooth pairing, driverless printers and scanners, USB drives that mount when plugged in.</li>
+    <li><b>Laptops</b> Battery and power modes, brightness keys, suspend on lid close, and a night light on a schedule.</li>
+    <li><b>Accessibility</b> High contrast, large text, zoom, sticky keys, reduced motion and a built-in screen reader.</li>
+    <li><b>Family</b> Accounts with daily screen time, allowed apps, and a switch for installing software.</li>
+    <li><b>Shortcuts</b> Sensible defaults, and every one of them can be changed in Settings.</li>
+    <li><b>Secure Boot</b> Ferrite boots through Fedora's signed shim, so it works with Secure Boot on.</li>
+  </ul>
+  <p class="honest">Ferrite is young. Version 0.3 runs a full desktop on real machines and in virtual machines; touch gestures and legacy BIOS boot aren't there yet. If something's rough, <a href="https://github.com/Ferrite-Linux/ferrite/issues">tell us</a>.</p>
+</section>
+
+<section class="download" id="download">
+  <div class="dl-head">
+    <svg class="dl-hex" viewBox="0 0 64 64" aria-hidden="true"><use href="#fe-mark"/></svg>
+    <div>
+      <h2>Get Ferrite <span data-version>0.3.1</span></h2>
+      <p>Write the installer to a USB stick, or boot it in a virtual machine. It asks five questions and takes about two minutes.</p>
+    </div>
+  </div>
+
+  <div class="arch" role="radiogroup" aria-label="Your computer">
+    <button role="radio" aria-checked="true" data-arch="x86_64"><b>Intel or AMD</b><span>Most PCs and laptops (x86_64)</span></button>
+    <button role="radio" aria-checked="false" data-arch="aarch64"><b>ARM</b><span>ARM laptops and boards, and VMs on Apple Silicon (aarch64)</span></button>
+  </div>
+
+  <div class="dl-body">
+    <div class="parts">
+      <p>The installer comes in two parts, because GitHub limits files to 2&nbsp;GB. Download both.</p>
+      <div class="part-btns">
+        <a class="btn" id="part0" href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.3.1/ferrite-x86_64.iso.part0">Download part 1 <span class="sz" id="sz0">2.0 GB</span></a>
+        <a class="btn" id="part1" href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.3.1/ferrite-x86_64.iso.part1">Download part 2 <span class="sz" id="sz1">1.7 GB</span></a>
+      </div>
+      <a class="sums" id="sums" href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.3.1/SHA256SUMS">Checksums (SHA256SUMS)</a>
+    </div>
+    <div class="join">
+      <p>Then join them and check the result:</p>
+      <div class="code">
+        <pre><code id="join-cmd">cat ferrite-x86_64.iso.part* &gt; ferrite-x86_64.iso
+sha256sum -c SHA256SUMS --ignore-missing</code></pre>
+        <button class="copy" type="button" data-copy="join-cmd">Copy</button>
+      </div>
+      <p class="small">Needs a computer that boots with UEFI. The system image is also at <code>ghcr.io/ferrite-linux/ferrite:latest</code>. Older versions are on the <a id="rel-link" href="https://github.com/Ferrite-Linux/ferrite/releases">releases page</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <svg class="hex" viewBox="0 0 64 64" aria-hidden="true"><use href="#fe-mark"/></svg>
+    <p>Ferrite. Iron, polished.<br><span>MIT or Apache 2.0, your choice.</span></p>
+  </div>
+  <ul>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite">The OS</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite-comp">Compositor</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite-ui">Toolkit</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite/releases">Releases</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite/issues">Report a problem</a></li>
+  </ul>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="fe-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/>
+      <g fill="#000"><rect x="13.54" y="18.15" width="5.77" height="27.69" rx="0.69"/><rect x="13.54" y="18.15" width="15.23" height="5.54" rx="0.69"/><rect x="13.54" y="30.38" width="12.46" height="5.08" rx="0.69"/></g>
+      <circle cx="40.54" cy="36.15" r="6.92" fill="none" stroke="#000" stroke-width="5.08"/>
+      <path d="M40.54,36.15 L52.54,36.15 L51.74,40.45 L49.46,44.18 Z" fill="#fff"/>
+      <path d="M33.62,33.62 L49.65,33.62 A9.46,9.46 0 0 1 49.65,38.69 L33.62,38.69 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <symbol id="fe-mark" viewBox="0 0 64 64">
+    <polygon points="32,2 57.98,17 57.98,47 32,62 6.02,47 6.02,17" fill="currentColor" mask="url(#fe-cut)"/>
+  </symbol>
+</svg>
+
+<script src="site.js"></script>
+</body>
+</html>
