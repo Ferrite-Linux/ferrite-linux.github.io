@@ -207,26 +207,32 @@
   });
 
   // ---- downloads ----
-  // 0.3.1's files, until GitHub says what the latest release is.
-  let release = { tag: "v0.3.1", assets: {
-    "ferrite-aarch64.iso.part0": { size: 1992294400, sha: "5d731d2874e0798e6831135a5ef40e7c8cd50eb5669da3ff9fa709682b01a62b" },
-    "ferrite-aarch64.iso.part1": { size: 1524432896, sha: "9d657e74e6624c5c8eff54eec631650c2cb64d1b012bc15e9ad5cd34b32209cd" },
-    "ferrite-x86_64.iso.part0": { size: 1992294400, sha: "c2555119ac7f8cea7c1789440e890702420f0d6cd479787dcd0e325b9e07b999" },
-    "ferrite-x86_64.iso.part1": { size: 1708179456, sha: "597263dae5508bba97283215b8cb9262c81e31fee7a2d3e6adfb65d56e336545" },
+  // 0.4.0's files, until GitHub says what the latest release is.
+  let release = { tag: "v0.4.0", sizes: {
+    "ferrite-aarch64.iso.part0": 1992294400,
+    "ferrite-aarch64.iso.part1": 1992294400,
+    "ferrite-aarch64.iso.part2": 596338688,
+    "ferrite-x86_64.iso.part0": 1992294400,
+    "ferrite-x86_64.iso.part1": 1992294400,
+    "ferrite-x86_64.iso.part2": 281448448,
   } };
   const gb = n => (n / 1e9).toFixed(1) + " GB";
   const partName = (a, i) => `ferrite-${a}.iso.part${i}`;
   const url = name => `https://github.com/Ferrite-Linux/ferrite/releases/download/${release.tag}/${name}`;
   let arch = "x86_64";
   const showArch = () => {
-    let all = 0;
-    for (const i of [0, 1]) {
-      const size = release.assets[partName(arch, i)]?.size || 0;
-      all += size;
-      $("#part" + i).href = url(partName(arch, i));
-      $("#sz" + i).textContent = gb(size);
-    }
-    $("#sz-all").textContent = gb(all);
+    // However many parts this release has.
+    const sizes = [];
+    for (let s; (s = release.sizes[partName(arch, sizes.length)]); ) sizes.push(s);
+    $("#parts").replaceChildren(...sizes.flatMap((size, i) => {
+      const a = document.createElement("a");
+      a.href = url(partName(arch, i));
+      a.textContent = `part ${i + 1}`;
+      return [i ? ", " : "", a, ` (${gb(size)})`];
+    }));
+    // A small Cloudflare Worker sends all the parts of the latest release as one file.
+    $("#iso").href = new URL(`/ferrite-${arch}.iso`, $("#iso").href).href;
+    $("#sz-all").textContent = gb(sizes.reduce((a, b) => a + b, 0));
     $("#sums").href = url("SHA256SUMS");
     $("#join-cmd").textContent = `cat ferrite-${arch}.iso.part* > ferrite-${arch}.iso\nsha256sum -c SHA256SUMS --ignore-missing`;
   };
@@ -234,114 +240,16 @@
   const ua = (navigator.userAgentData?.platform || "") + " " + navigator.userAgent;
   if (/arm|aarch64/i.test(ua) && !/Windows|Mac/i.test(ua)) archGroup.pick($('.arch [data-arch="aarch64"]'));
 
-  // The second download waits until the browser has taken the first.
-  $("#both").addEventListener("click", () => {
-    const second = $("#part1").href;
-    $("#part0").click();
-    setTimeout(() => { const a = document.createElement("a"); a.href = second; a.click(); }, 2000);
-  });
-
   fetch("https://api.github.com/repos/Ferrite-Linux/ferrite/releases/latest")
     .then(r => (r.ok ? r.json() : Promise.reject()))
     .then(j => {
-      const assets = Object.fromEntries(j.assets.map(a => [a.name, { size: a.size, sha: (a.digest || "").replace("sha256:", "") }]));
-      if (!assets[partName("x86_64", 0)] || !assets[partName("x86_64", 1)]) return; // packaged differently: keep the links that work
-      release = { tag: j.tag_name, assets };
+      const sizes = Object.fromEntries(j.assets.map(a => [a.name, a.size]));
+      if (!sizes[partName("x86_64", 0)] || !sizes[partName("aarch64", 0)]) return; // packaged differently: keep the links that work
+      release = { tag: j.tag_name, sizes };
       $$("[data-version]").forEach(el => (el.textContent = j.tag_name.replace(/^v/, "")));
       showArch();
     })
     .catch(() => {});
-
-  // ---- joining the two parts, right here in the browser ----
-  // The parts are checked against GitHub's own SHA-256 of each file, then
-  // joined as one Blob. That only points at the files on disk, so it doesn't
-  // need 4 GB of memory.
-  const drop = $("#drop"), save = $("#save"), msg = $("#drop-msg");
-  let parts = [null, null], partsArch = null, run = 0, isoUrl = null;
-  const say = (text, state = "") => { msg.textContent = text; drop.dataset.state = state; };
-  const fill = (i, f) => $(`[data-half="${i}"] i`).style.setProperty("--f", f);
-
-  const hash = (file, onProgress) => new Promise((ok, fail) => {
-    const w = new Worker("sha256.js");
-    const end = (fn, v) => { w.terminate(); fn(v); };
-    w.onmessage = ({ data }) => {
-      if (data.hash) end(ok, data.hash);
-      else if (data.error) end(fail, new Error(data.error));
-      else onProgress(data.done);
-    };
-    w.onerror = e => end(fail, e);
-    w.postMessage(file);
-  });
-
-  async function take(files) {
-    if (!files.length) return;
-    const mine = ++run;
-    save.hidden = true;
-    if (isoUrl) { URL.revokeObjectURL(isoUrl); isoUrl = null; }
-    let known = 0;
-    for (const f of files) {
-      const m = f.name.match(/ferrite-(x86_64|aarch64).*\.part([01])/);
-      if (!m) continue;
-      known++;
-      if (partsArch !== m[1]) { parts = [null, null]; partsArch = m[1]; }
-      parts[+m[2]] = f;
-    }
-    parts.forEach((p, i) => { fill(i, 0); $(`[data-half="${i}"]`).classList.toggle("in", !!p); });
-    if (!known) return say(`That isn't a Ferrite part. Look for ${partName(arch, 0)} and ${partName(arch, 1)} in your downloads.`, "bad");
-    for (const i of [0, 1]) {
-      const want = release.assets[partName(partsArch, i)];
-      if (parts[i] && want && parts[i].size !== want.size) {
-        parts[i] = null;
-        $(`[data-half="${i}"]`).classList.remove("in");
-        return say(`Part ${i + 1} isn't the size it should be. It may still be downloading, or be from another version. Try again when it's finished.`, "bad");
-      }
-    }
-    if (!parts[0] || !parts[1]) return say(`Got part ${parts[0] ? 1 : 2}. Now add part ${parts[0] ? 2 : 1}.`);
-
-    const [a, b] = parts, isoArch = partsArch, done = [0, 0];
-    say("Checking both parts… 0%", "busy");
-    try {
-      const sums = await Promise.all([a, b].map((p, i) => hash(p, f => {
-        if (mine !== run) return;
-        done[i] = f;
-        fill(i, f);
-        msg.textContent = `Checking both parts… ${Math.floor((done[0] * a.size + done[1] * b.size) / (a.size + b.size) * 100)}%`;
-      })));
-      if (mine !== run) return;
-      for (const i of [0, 1]) {
-        const want = release.assets[partName(isoArch, i)]?.sha;
-        if (want && want !== sums[i]) {
-          parts[i] = null;
-          $(`[data-half="${i}"]`).classList.remove("in");
-          return say(`Part ${i + 1} is damaged. Download it again, then drop it here.`, "bad");
-        }
-      }
-      const checked = [0, 1].every(i => release.assets[partName(isoArch, i)]?.sha);
-      isoUrl = URL.createObjectURL(new Blob([a, b], { type: "application/octet-stream" }));
-      save.href = isoUrl;
-      save.download = `ferrite-${isoArch}.iso`;
-      $("#iso-name").textContent = save.download;
-      save.hidden = false;
-      say(checked ? "Both parts are good, and joined. Save your ISO." : "Joined. Save your ISO.", "done");
-    } catch {
-      if (mine === run) say("Your browser couldn't read those files. Choose them again, or join them in a terminal.", "bad");
-    }
-  }
-  $("#files").addEventListener("change", e => { take([...e.target.files]); e.target.value = ""; });
-  // Drops anywhere in the download box count, and a near miss doesn't make
-  // the browser open a 2 GB file.
-  addEventListener("dragover", e => {
-    if (![...e.dataTransfer.types].includes("Files")) return;
-    e.preventDefault();
-    drop.classList.toggle("over", !!e.target.closest?.("#download"));
-  });
-  addEventListener("dragleave", e => { if (!e.relatedTarget) drop.classList.remove("over"); });
-  addEventListener("drop", e => {
-    if (![...e.dataTransfer.types].includes("Files")) return;
-    e.preventDefault();
-    drop.classList.remove("over");
-    if (e.target.closest?.("#download")) take([...e.dataTransfer.files]);
-  });
 
   // ---- copy ----
   $$(".copy").forEach(b => b.addEventListener("click", async () => {
