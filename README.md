@@ -26,7 +26,7 @@ After copying newer versions in:
 
 ```sh
 cd search-demo && cargo test
-RUSTFLAGS="-C link-arg=--skip-wit-component" cargo build --release --target wasm32-wasip2
+RUSTFLAGS="-C link-arg=--skip-wit-component --remap-path-prefix=$HOME=/build" cargo build --release --target wasm32-wasip2
 cp target/wasm32-wasip2/release/ferrite_search_demo.wasm ../assets/search.wasm
 ```
 
