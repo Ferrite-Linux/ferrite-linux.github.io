@@ -10,6 +10,7 @@ Plain HTML, CSS and a little JavaScript; no build step. Open `index.html`, or ru
 - `assets/wallpapers/`, `assets/icons/` Ferrite's own wallpapers and app icons
 - Screenshots come from the apps' own `--screenshot` renders in the Ferrite repository.
 - The download button goes to a small Cloudflare Worker, which sends the ISO parts of the
-  latest GitHub release as one file. Its address is on `#iso` in `index.html`.
-- The download section asks GitHub for the latest release and shows its version, sizes and parts;
+  newest GitHub release that has an ISO as one file. Its address is on `#iso` in `index.html`.
+- The download section asks GitHub for the releases and shows the newest version, and the sizes and
+  parts of the newest ISO. Update-only releases have no ISO, so the two can differ;
   without an answer it falls back to the release written in `site.js`.

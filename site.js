@@ -207,14 +207,14 @@
   });
 
   // ---- downloads ----
-  // 0.4.0's files, until GitHub says what the latest release is.
-  let release = { tag: "v0.4.0", sizes: {
+  // 0.5.1's files, until GitHub says what the newest ISO is.
+  let release = { tag: "v0.5.1", sizes: {
     "ferrite-aarch64.iso.part0": 1992294400,
     "ferrite-aarch64.iso.part1": 1992294400,
-    "ferrite-aarch64.iso.part2": 596338688,
+    "ferrite-aarch64.iso.part2": 637782016,
     "ferrite-x86_64.iso.part0": 1992294400,
     "ferrite-x86_64.iso.part1": 1992294400,
-    "ferrite-x86_64.iso.part2": 281448448,
+    "ferrite-x86_64.iso.part2": 325398528,
   } };
   const gb = n => (n / 1e9).toFixed(1) + " GB";
   const partName = (a, i) => `ferrite-${a}.iso.part${i}`;
@@ -230,8 +230,9 @@
       a.textContent = `part ${i + 1}`;
       return [i ? ", " : "", a, ` (${gb(size)})`];
     }));
-    // A small Cloudflare Worker sends all the parts of the latest release as one file.
-    $("#iso").href = new URL(`/ferrite-${arch}.iso`, $("#iso").href).href;
+    // A small Cloudflare Worker sends all the parts as one file.
+    // Without a version in the address it picks the newest ISO itself.
+    $("#iso").href = new URL(`${release.live ? "/" + release.tag : ""}/ferrite-${arch}.iso`, $("#iso").href).href;
     $("#sz-all").textContent = gb(sizes.reduce((a, b) => a + b, 0));
     $("#sums").href = url("SHA256SUMS");
     $("#join-cmd").textContent = `cat ferrite-${arch}.iso.part* > ferrite-${arch}.iso\nsha256sum -c SHA256SUMS --ignore-missing`;
@@ -240,13 +241,19 @@
   const ua = (navigator.userAgentData?.platform || "") + " " + navigator.userAgent;
   if (/arm|aarch64/i.test(ua) && !/Windows|Mac/i.test(ua)) archGroup.pick($('.arch [data-arch="aarch64"]'));
 
-  fetch("https://api.github.com/repos/Ferrite-Linux/ferrite/releases/latest")
+  // Some releases only update installed systems, so the newest ISO can be older than the newest Ferrite.
+  fetch("https://api.github.com/repos/Ferrite-Linux/ferrite/releases?per_page=50")
     .then(r => (r.ok ? r.json() : Promise.reject()))
-    .then(j => {
-      const sizes = Object.fromEntries(j.assets.map(a => [a.name, a.size]));
-      if (!sizes[partName("x86_64", 0)] || !sizes[partName("aarch64", 0)]) return; // packaged differently: keep the links that work
-      release = { tag: j.tag_name, sizes };
-      $$("[data-version]").forEach(el => (el.textContent = j.tag_name.replace(/^v/, "")));
+    .then(all => {
+      const stable = all.filter(r => !r.draft && !r.prerelease)
+        .map(r => ({ tag: r.tag_name, live: true, sizes: Object.fromEntries(r.assets.map(a => [a.name, a.size])) }));
+      const iso = stable.find(r => r.sizes[partName("x86_64", 0)] && r.sizes[partName("aarch64", 0)]);
+      if (!iso) return; // packaged differently: keep the links that work
+      release = iso;
+      const number = r => r.tag.replace(/^v/, "");
+      $$("[data-version]").forEach(el => (el.textContent = number(stable[0])));
+      $("#iso-version").textContent = number(iso);
+      $("#iso-note").hidden = stable[0] === iso;
       showArch();
     })
     .catch(() => {});

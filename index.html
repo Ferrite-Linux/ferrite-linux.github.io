@@ -65,7 +65,7 @@
       <h1>A whole desktop, written in&nbsp;Rust.</h1>
       <p class="lede">Ferrite is Fedora underneath. On top sits its own compositor, toolkit, installer, Settings and every everyday app, made from scratch in Rust. No GTK, no Qt. It looks calm, updates itself without fuss, and still runs <code>dnf install</code>.</p>
       <div class="cta">
-        <a class="btn" href="#download">Download Ferrite <span class="ver" data-version>0.4.0</span></a>
+        <a class="btn" href="#download">Download Ferrite <span class="ver" data-version>0.5.3</span></a>
         <a class="btn btn-ghost" href="https://github.com/Ferrite-Linux/ferrite">Read the source</a>
       </div>
       <p class="fine">Free and open source. For Intel, AMD and ARM computers that boot with UEFI.</p>
@@ -220,14 +220,14 @@ Going back to the previous system at the next restart.</code></pre>
     <li><b>Shortcuts</b> Sensible defaults, and every one of them can be changed in Settings.</li>
     <li><b>Secure Boot</b> Ferrite boots through Fedora's signed shim, so it works with Secure Boot on.</li>
   </ul>
-  <p class="honest">Ferrite is young. Version 0.4 runs a full desktop on real machines and in virtual machines; touchscreens and legacy BIOS boot aren't there yet. If something's rough, <a href="https://github.com/Ferrite-Linux/ferrite/issues">tell us</a>.</p>
+  <p class="honest">Ferrite is young. Version 0.5 runs a full desktop on real machines and in virtual machines; touchscreens and legacy BIOS boot aren't there yet. If something's rough, <a href="https://github.com/Ferrite-Linux/ferrite/issues">tell us</a>.</p>
 </section>
 
 <section class="download" id="download">
   <div class="dl-head">
     <svg class="dl-hex" viewBox="0 0 64 64" aria-hidden="true"><use href="#fe-mark"/></svg>
     <div>
-      <h2>Get Ferrite <span data-version>0.4.0</span></h2>
+      <h2>Get Ferrite <span data-version>0.5.3</span></h2>
       <p>Write the installer to a USB stick, or boot it in a virtual machine. It asks five questions and takes about two minutes.</p>
     </div>
   </div>
@@ -239,11 +239,12 @@ Going back to the previous system at the next restart.</code></pre>
 
   <div class="dl-body">
     <a class="btn" id="iso" href="https://ferrite-download.github-mateo.workers.dev/ferrite-x86_64.iso">Download the ISO <span class="sz" id="sz-all">4.3 GB</span></a>
+    <p class="small" id="iso-note">The installer is version <span id="iso-version">0.5.1</span>. Once it's installed, get <span data-version>0.5.3</span> in Osmium, under Updates.</p>
     <details class="manual">
       <summary>Check the download, or get it straight from GitHub</summary>
-      <p class="small">To check the ISO, put <a id="sums" href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.4.0/SHA256SUMS">SHA256SUMS</a> in the same folder and run the second line.</p>
+      <p class="small">To check the ISO, put <a id="sums" href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.5.1/SHA256SUMS">SHA256SUMS</a> in the same folder and run the second line.</p>
       <p class="small">GitHub limits files to 2&nbsp;GB, so there the ISO is in parts:
-        <span id="parts"><a href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.4.0/ferrite-x86_64.iso.part0">part 1</a> (2.0 GB), <a href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.4.0/ferrite-x86_64.iso.part1">part 2</a> (2.0 GB), <a href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.4.0/ferrite-x86_64.iso.part2">part 3</a> (0.3 GB)</span>. The first line joins them.</p>
+        <span id="parts"><a href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.5.1/ferrite-x86_64.iso.part0">part 1</a> (2.0 GB), <a href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.5.1/ferrite-x86_64.iso.part1">part 2</a> (2.0 GB), <a href="https://github.com/Ferrite-Linux/ferrite/releases/download/v0.5.1/ferrite-x86_64.iso.part2">part 3</a> (0.3 GB)</span>. The first line joins them.</p>
       <div class="code">
         <pre><code id="join-cmd">cat ferrite-x86_64.iso.part* &gt; ferrite-x86_64.iso
 sha256sum -c SHA256SUMS --ignore-missing</code></pre>
