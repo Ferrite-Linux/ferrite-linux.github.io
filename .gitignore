@@ -1,0 +1,3 @@
+search-demo/target/
+download-worker/node_modules/
+download-worker/.wrangler/

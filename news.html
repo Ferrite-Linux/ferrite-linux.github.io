@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new in Ferrite</title>
+<meta name="description" content="Every Ferrite release and what changed in it.">
+<meta property="og:title" content="What's new in Ferrite">
+<meta property="og:description" content="Every Ferrite release and what changed in it.">
+<meta property="og:image" content="https://ferrite-linux.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161312">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="./" aria-label="Ferrite home">
+    <svg class="hex" viewBox="0 0 64 64" aria-hidden="true"><use href="#fe-mark"/></svg>
+    <span>Ferrite</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="./#look">The desktop</a>
+    <a href="./#apps">Apps</a>
+    <a href="./#updates">Updates</a>
+    <a href="./#works">Will it work?</a>
+    <a href="try.html">Try it</a>
+    <a href="news.html" aria-current="page">What's new</a>
+  </nav>
+  <a class="btn btn-small" href="./#download">Download</a>
+</header>
+
+<main id="main" class="page">
+<section class="page-head">
+  <h1>What's new.</h1>
+  <p class="lede">Every release, straight from GitHub. Already running Ferrite? Open Osmium, then Updates.</p>
+</section>
+<section class="news" id="news" aria-busy="true">
+  <p class="wait">Getting the latest releases…</p>
+  <noscript><p>The list needs JavaScript. You can also read it <a href="https://github.com/Ferrite-Linux/ferrite/releases">on GitHub</a>.</p></noscript>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <svg class="hex" viewBox="0 0 64 64" aria-hidden="true"><use href="#fe-mark"/></svg>
+    <p>Ferrite. Iron, polished.<br><span>MIT or Apache 2.0, your choice.</span></p>
+  </div>
+  <ul>
+    <li><a href="try.html">Try it</a></li>
+    <li><a href="news.html">What's new</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite">Source code</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite-comp">Compositor</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite-ui">Toolkit</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite/releases">Releases</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite/discussions">Discussions</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite/issues">Report a problem</a></li>
+  </ul>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="fe-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/>
+      <g fill="#000"><rect x="13.54" y="18.15" width="5.77" height="27.69" rx="0.69"/><rect x="13.54" y="18.15" width="15.23" height="5.54" rx="0.69"/><rect x="13.54" y="30.38" width="12.46" height="5.08" rx="0.69"/></g>
+      <circle cx="40.54" cy="36.15" r="6.92" fill="none" stroke="#000" stroke-width="5.08"/>
+      <path d="M40.54,36.15 L52.54,36.15 L51.74,40.45 L49.46,44.18 Z" fill="#fff"/>
+      <path d="M33.62,33.62 L49.65,33.62 A9.46,9.46 0 0 1 49.65,38.69 L33.62,38.69 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <symbol id="fe-mark" viewBox="0 0 64 64">
+    <polygon points="32,2 57.98,17 57.98,47 32,62 6.02,47 6.02,17" fill="currentColor" mask="url(#fe-cut)"/>
+  </symbol>
+</svg>
+
+<script src="site.js"></script>
+</body>
+</html>

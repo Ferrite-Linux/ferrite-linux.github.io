@@ -45,8 +45,10 @@
   <nav aria-label="Sections">
     <a href="#look">The desktop</a>
     <a href="#apps">Apps</a>
-    <a href="#inside">Inside</a>
     <a href="#updates">Updates</a>
+    <a href="#works">Will it work?</a>
+    <a href="try.html">Try it</a>
+    <a href="news.html">What's new</a>
   </nav>
   <a class="btn btn-small" href="#download">Download</a>
 </header>
@@ -66,7 +68,7 @@
       <p class="lede">Ferrite is Fedora underneath. On top sits its own compositor, toolkit, installer, Settings and every everyday app, made from scratch in Rust. No GTK, no Qt. It looks calm, updates itself without fuss, and still runs <code>dnf install</code>.</p>
       <div class="cta">
         <a class="btn" href="#download">Download Ferrite <span class="ver" data-version>0.5.3</span></a>
-        <a class="btn btn-ghost" href="https://github.com/Ferrite-Linux/ferrite">Read the source</a>
+        <a class="btn btn-ghost" href="try.html">Try it in a virtual machine</a>
       </div>
       <p class="fine">Free and open source. For Intel, AMD and ARM computers that boot with UEFI.</p>
     </div>
@@ -75,7 +77,7 @@
   <figure class="stage" id="look">
     <div class="screen">
       <img id="shot" src="assets/shots/dark-rust/ember/desktop.webp" width="1280" height="800"
-           alt="The Ferrite desktop: two terminal windows, an update notification, and the panel along the bottom.">
+           alt="The Ferrite desktop: a Files window, a terminal, an update notification, and the panel along the bottom.">
       <img id="paint" class="paint" src="assets/shots/dark-rust/ember/desktop.webp" width="1280" height="800" alt="" aria-hidden="true">
       <span class="brush" aria-hidden="true"></span>
     </div>
@@ -110,6 +112,40 @@
   </figure>
 </section>
 
+<section class="ask" id="ask">
+  <div class="section-head">
+    <h2>Don't know what it's called? Just say it.</h2>
+    <p>Ferrite's launcher understands what you want to do, not only names. It all happens on your computer, with no cloud and nothing to download.</p>
+  </div>
+  <div class="tries" aria-label="Things to try">
+    <button type="button">make computer faster</button>
+    <button type="button">make the text bigger</button>
+    <button type="button">photoshop</button>
+    <button type="button">stop alerts</button>
+    <button type="button">12 * 8</button>
+    <button type="button">connect headphones</button>
+    <button type="button">run .exe</button>
+  </div>
+  <div class="ask-grid">
+    <div class="launcher">
+      <div class="lq"><input id="ask-q" type="text" value="make computer faster" placeholder="Search apps and settings" aria-label="Search apps and settings" role="combobox" aria-expanded="true" aria-controls="ask-r" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
+      <p class="lh">Results</p>
+      <div id="ask-r" class="lr" role="listbox" aria-label="Results">
+        <div class="res" role="option" aria-selected="true"><img src="assets/icons/set/power.webp" width="32" height="32" alt=""><b>Power mode</b><span>Settings  ›  Power</span></div>
+      </div>
+    </div>
+    <div class="window" aria-live="polite">
+      <div class="titlebar">
+        <img class="wicon" id="ask-icon" src="assets/icons/ferrite-settings.svg" width="18" height="18" alt="">
+        <span class="wtitle" id="ask-title">Settings</span>
+        <span class="wbtns" aria-hidden="true"><i></i><i></i><i class="x"></i></span>
+      </div>
+      <div class="wbody"><img id="ask-shot" src="assets/shots/dark-rust/set/power.webp" width="1040" height="720" alt="Settings open at Power, with the power mode switch." loading="lazy"></div>
+    </div>
+  </div>
+  <p class="more">This isn't a recording. The box runs the search code from Ferrite's launcher, the same Rust, compiled for your browser. Type anything you like.</p>
+</section>
+
 <section class="apps" id="apps">
   <div class="section-head">
     <h2>Everything you open on day one is already there.</h2>
@@ -118,9 +154,9 @@
 
   <div class="app-browser">
     <div class="app-list" role="tablist" aria-label="Apps" aria-orientation="vertical">
-      <button role="tab" aria-selected="true"  data-title="Files" data-shot="files" data-icon="ferrite-files" data-w="1100" data-h="700" data-alt="Files showing a Documents folder with folders, a PDF, a zip and a music file."><img src="assets/icons/ferrite-files.svg" width="36" height="36" alt=""><b>Files</b><span>Trash, USB drives, thumbnails, Open with</span></button>
+      <button role="tab" aria-selected="true"  data-title="Files" data-shot="files" data-icon="ferrite-files" data-w="1100" data-h="700" data-alt="Files with three tabs open, showing a Documents folder."><img src="assets/icons/ferrite-files.svg" width="36" height="36" alt=""><b>Files</b><span>Tabs, Space to preview, network shares, undo</span></button>
       <button role="tab" aria-selected="false" data-title="Osmium" data-shot="osmium" data-icon="osmium" data-w="1200" data-h="760" data-alt="Osmium, the software centre, with featured apps and an install in progress."><img src="assets/icons/osmium.svg" width="36" height="36" alt=""><b>Osmium</b><span>Software from Fedora and Flathub, with real progress</span></button>
-      <button role="tab" aria-selected="false" data-title="Settings" data-shot="settings" data-icon="ferrite-settings" data-w="1040" data-h="720" data-alt="Settings open at Appearance: dark and light style, accent colours and wallpapers."><img src="assets/icons/ferrite-settings.svg" width="36" height="36" alt=""><b>Settings</b><span>Fourteen pages, from Displays to parental controls</span></button>
+      <button role="tab" aria-selected="false" data-title="Settings" data-shot="set/appearance" data-icon="ferrite-settings" data-w="1040" data-h="720" data-alt="Settings open at Appearance: dark and light style, accent colours and wallpapers."><img src="assets/icons/ferrite-settings.svg" width="36" height="36" alt=""><b>Settings</b><span>Fifteen pages, from Displays to parental controls</span></button>
       <button role="tab" aria-selected="false" data-title="Text Editor" data-shot="text-editor" data-icon="ferrite-text" data-w="1000" data-h="680" data-alt="Text Editor with a Rust file open and the find bar showing two matches."><img src="assets/icons/ferrite-text.svg" width="36" height="36" alt=""><b>Text Editor</b><span>Tabs, find and replace, syntax colours</span></button>
       <button role="tab" aria-selected="false" data-title="Images" data-shot="images" data-icon="ferrite-images" data-w="1100" data-h="700" data-alt="Images showing a sunset picture with its details beside it."><img src="assets/icons/ferrite-images.svg" width="36" height="36" alt=""><b>Images</b><span>Zoom, rotate, flip through a folder, print</span></button>
       <button role="tab" aria-selected="false" data-title="Documents" data-shot="documents" data-icon="ferrite-docs" data-w="1000" data-h="760" data-alt="Documents showing a PDF page."><img src="assets/icons/ferrite-docs.svg" width="36" height="36" alt=""><b>Documents</b><span>A PDF reader that scrolls like paper</span></button>
@@ -139,11 +175,40 @@
         <span class="wbtns" aria-hidden="true"><i></i><i></i><i class="x"></i></span>
       </div>
       <div class="wbody">
-        <img id="app-shot" src="assets/shots/dark-rust/files.webp" width="1100" height="700" alt="Files showing a Documents folder with folders, a PDF, a zip and a music file." loading="lazy">
+        <img id="app-shot" src="assets/shots/dark-rust/files.webp" width="1100" height="700" alt="Files with three tabs open, showing a Documents folder." loading="lazy">
+        <button type="button" id="peek" aria-pressed="false"><kbd>Space</kbd> <span>Preview holiday.jpg</span></button>
       </div>
     </div>
   </div>
   <p class="more">Plus Firefox, the Alacritty terminal, a scanner app, and anything from Fedora's repositories or Flathub.</p>
+</section>
+
+<section class="yours" id="yours">
+  <div class="section-head">
+    <h2>It looks like yours before you've installed anything.</h2>
+    <p>Pick a desktop that feels familiar and a colour you like. Ferrite's windows, pointer and icons follow, and so do GNOME and Flatpak apps.</p>
+  </div>
+  <div class="yours-grid">
+    <div class="panels">
+      <div class="screen mini">
+        <img id="panel-desk" src="assets/shots/dark-rust/ember/desktop.webp" width="1280" height="800" alt="The Ferrite desktop with the chosen panel along the bottom." loading="lazy">
+        <img id="panel-bar" class="bar" width="1280" height="48" alt="" hidden>
+      </div>
+      <div class="segmented panel-pick" role="radiogroup" aria-label="Panel">
+        <button role="radio" aria-checked="true" data-panel="ferrite">Ferrite</button>
+        <button role="radio" aria-checked="false" data-panel="classic">Classic</button>
+        <button role="radio" aria-checked="false" data-panel="dock">Dock</button>
+      </div>
+      <p class="small" id="panel-note">Windows with their names, next to the workspaces.</p>
+    </div>
+    <div class="pointers">
+      <h3>The pointer wears your colour too</h3>
+      <p>New in 0.5.3: it changes shape with what you're doing. You may have noticed it on this page already.</p>
+      <div class="shapes" id="shapes" aria-hidden="true"></div>
+      <div class="swatches" id="swatches-2" role="radiogroup" aria-label="Accent colour"></div>
+      <label class="switch" id="pointer-switch"><input type="checkbox" id="pointer-on" checked><i></i><span>Use Ferrite's pointer on this page</span></label>
+    </div>
+  </div>
 </section>
 
 <section class="inside" id="inside">
@@ -212,6 +277,8 @@ Going back to the previous system at the next restart.</code></pre>
     <li><b>Workspaces and tiling</b> Four workspaces, halves and quarters by dragging to an edge, and every window at a glance with Super+Tab or a three-finger swipe up.</li>
     <li><b>Drivers</b> Osmium shows what's in your computer, and adds NVIDIA graphics, Broadcom Wi-Fi and firmware updates with a button.</li>
     <li><b>Screen recording</b> Super+Shift+R starts and stops it.</li>
+    <li><b>Backups</b> Pick a folder and a drive, and Ferrite saves a full copy every day.</li>
+    <li><b>Moving in</b> Welcome brings your files and bookmarks over, and sets your default apps.</li>
     <li><b>Displays</b> Several monitors, plugged in and out while running, each with its own scale from 100 to 200 percent and rotation.</li>
     <li><b>Hardware</b> Sound through PipeWire, Bluetooth pairing, driverless printers and scanners, USB drives that mount when plugged in.</li>
     <li><b>Laptops</b> Battery and power modes, brightness keys, suspend on lid close, and a night light on a schedule.</li>
@@ -220,7 +287,58 @@ Going back to the previous system at the next restart.</code></pre>
     <li><b>Shortcuts</b> Sensible defaults, and every one of them can be changed in Settings.</li>
     <li><b>Secure Boot</b> Ferrite boots through Fedora's signed shim, so it works with Secure Boot on.</li>
   </ul>
-  <p class="honest">Ferrite is young. Version 0.5 runs a full desktop on real machines and in virtual machines; touchscreens and legacy BIOS boot aren't there yet. If something's rough, <a href="https://github.com/Ferrite-Linux/ferrite/issues">tell us</a>.</p>
+</section>
+
+<section class="works" id="works">
+  <div class="section-head">
+    <h2>Will it work for me?</h2>
+    <p>Ferrite is young, and you should know that before you give it a disk. Here's where version 0.5 stands, including what we haven't tested.</p>
+  </div>
+  <div class="answers">
+    <div class="col">
+      <h3 class="yes">Works</h3>
+      <dl>
+        <dt>Intel, AMD and 64-bit ARM computers</dt><dd>They need to boot with UEFI, as most PCs from the last ten years do.</dd>
+        <dt>Secure Boot</dt><dd>You can leave it on.</dd>
+        <dt>Fedora and Flatpak apps</dt><dd>With Osmium or <code>dnf install</code>. They stay through updates.</dd>
+        <dt>Going back after an update</dt><dd>The previous system is kept. Run <code>ferrite rollback</code>, or use Osmium.</dd>
+        <dt>Virtual machines</dt><dd>Ferrite is tested in QEMU. <a href="try.html">Here's how to set one up</a>.</dd>
+      </dl>
+    </div>
+    <div class="col">
+      <h3 class="step">Works, with a catch</h3>
+      <dl>
+        <dt>NVIDIA graphics</dt><dd>Ferrite starts with the open driver. Osmium can install NVIDIA's own, but that one needs Secure Boot turned off.</dd>
+        <dt>Broadcom Wi-Fi</dt><dd>Some cards need a driver from Osmium, so you'll need a cable or a phone for internet the first time.</dd>
+        <dt>Next to Windows</dt><dd>Only on a second, blank disk. Ferrite doesn't resize partitions. You pick the system when the computer starts.</dd>
+        <dt>Network folders</dt><dd>Windows shares open if they allow guests. Ones with a password don't yet.</dd>
+        <dt>Screen reader</dt><dd>The built-in one reads Ferrite's own apps and notifications. Orca, for other apps, can be installed.</dd>
+      </dl>
+    </div>
+    <div class="col">
+      <h3 class="no">Not yet</h3>
+      <dl>
+        <dt>Encrypting the disk</dt><dd>Being worked on. Don't put Ferrite on a laptop with private files that could be stolen.</dd>
+        <dt>Touchscreens</dt><dd>Trackpad gestures work; touch doesn't.</dd>
+        <dt>Old computers with BIOS only</dt><dd>The installer needs UEFI.</dd>
+        <dt>Macs, without a virtual machine</dt><dd>Ferrite can't start directly on Apple Silicon.</dd>
+      </dl>
+      <h3 class="ask-us">Not tested, tell us</h3>
+      <dl>
+        <dt>Steam, games and Windows programs</dt><dd>Osmium finds Steam, Heroic, Bottles and Wine for you. We have no list of what runs yet.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="talk">
+    <div>
+      <h3>Tried it? Say how it went.</h3>
+      <p>Ask a question, show your desktop, or tell us which laptop it runs on. If something broke, report it and we'll look.</p>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://github.com/Ferrite-Linux/ferrite/discussions">Join the discussions</a>
+      <a class="btn btn-ghost" href="https://github.com/Ferrite-Linux/ferrite/issues">Report a problem</a>
+    </div>
+  </div>
 </section>
 
 <section class="download" id="download">
@@ -228,7 +346,7 @@ Going back to the previous system at the next restart.</code></pre>
     <svg class="dl-hex" viewBox="0 0 64 64" aria-hidden="true"><use href="#fe-mark"/></svg>
     <div>
       <h2>Get Ferrite <span data-version>0.5.3</span></h2>
-      <p>Write the installer to a USB stick, or boot it in a virtual machine. It asks five questions and takes about two minutes.</p>
+      <p>Write the installer to a USB stick, or boot it in a virtual machine. It has five pages and takes about two minutes. <a href="try.html">Show me how</a>.</p>
     </div>
   </div>
 
@@ -252,7 +370,7 @@ sha256sum -c SHA256SUMS --ignore-missing</code></pre>
       </div>
     </details>
   </div>
-  <p class="small dl-foot">Needs a computer that boots with UEFI. The system image is also at <code>ghcr.io/ferrite-linux/ferrite:latest</code>. Older versions are on the <a id="rel-link" href="https://github.com/Ferrite-Linux/ferrite/releases">releases page</a>.</p>
+  <p class="small dl-foot"><b>Back up your files first.</b> Ferrite takes a whole disk. Needs a computer that boots with UEFI. The system image is also at <code>ghcr.io/ferrite-linux/ferrite:latest</code>. Older versions are on the <a id="rel-link" href="https://github.com/Ferrite-Linux/ferrite/releases">releases page</a>.</p>
 </section>
 
 </main>
@@ -263,10 +381,13 @@ sha256sum -c SHA256SUMS --ignore-missing</code></pre>
     <p>Ferrite. Iron, polished.<br><span>MIT or Apache 2.0, your choice.</span></p>
   </div>
   <ul>
-    <li><a href="https://github.com/Ferrite-Linux/ferrite">The OS</a></li>
+    <li><a href="try.html">Try it</a></li>
+    <li><a href="news.html">What's new</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite">Source code</a></li>
     <li><a href="https://github.com/Ferrite-Linux/ferrite-comp">Compositor</a></li>
     <li><a href="https://github.com/Ferrite-Linux/ferrite-ui">Toolkit</a></li>
     <li><a href="https://github.com/Ferrite-Linux/ferrite/releases">Releases</a></li>
+    <li><a href="https://github.com/Ferrite-Linux/ferrite/discussions">Discussions</a></li>
     <li><a href="https://github.com/Ferrite-Linux/ferrite/issues">Report a problem</a></li>
   </ul>
 </footer>
